@@ -112,12 +112,14 @@
   .text-field:focus{border-color:var(--verde-500);}
 
   .btn-primary{
-    background:var(--verde-700);color:#fff;font-weight:700;font-size:16px;
+    background:var(--alerta);color:#fff;font-weight:700;font-size:16px;
     padding:15px 26px;border-radius:12px;text-decoration:none;
     border:none;cursor:pointer;width:100%;
     display:flex;align-items:center;justify-content:center;gap:8px;
-    box-shadow:0 10px 22px rgba(31,107,70,0.25);
+    box-shadow:0 10px 22px rgba(194,91,30,0.35);
+    transition:transform .12s ease,box-shadow .12s ease;
   }
+  .btn-primary:hover{background:#a94e18;transform:translateY(-1px);box-shadow:0 14px 26px rgba(194,91,30,0.4);}
   .btn-primary:hover{background:var(--verde-900);}
   .btn-primary:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;}
   .btn-primary.mt{margin-top:20px;}
@@ -531,10 +533,12 @@
     <!-- Step 2: Nome -->
     <div class="step" id="step-name">
       <span class="eyebrow">Quase lá</span>
-      <h2>Como podemos te chamar?</h2>
-      <p class="sub">Vamos usar isso para deixar seu plano com a sua cara.</p>
-      <input type="text" class="text-field" id="nameInput" placeholder="Seu primeiro nome" oninput="onNameInput()">
-      <button class="btn-primary" id="nameContinueBtn" onclick="goNext()" disabled>Continuar</button>
+      <h2>Como a gente te chama?</h2>
+      <p class="sub">A gente quer cuidar de você de verdade, não só mandar mais um plano genérico.</p>
+      <input type="text" class="text-field" id="nameInput" placeholder="Seu primeiro nome" oninput="onContactInput()">
+      <input type="email" class="text-field" id="emailInput" placeholder="Seu melhor e-mail" style="margin-top:10px;" oninput="onContactInput()">
+      <input type="tel" class="text-field" id="phoneInput" placeholder="Seu WhatsApp com DDD" style="margin-top:10px;" oninput="onPhoneInput()">
+      <button class="btn-primary" id="nameContinueBtn" onclick="submitContactAndContinue()" disabled>Continuar</button>
     </div>
 
     <!-- Step 3: Objetivo -->
@@ -753,7 +757,6 @@
         <div class="price-card" id="priceCard">
           <div class="discount-badge">57% OFF</div>
           <div class="offer-timer">⏳ Oferta expira em <span class="clock" id="offerTimer">15:00</span></div>
-          <div class="offer-timer-note">Defina o prazo real da campanha antes de publicar</div>
 
           <div class="price-block">
             <div class="price-was">De <span class="price-old">R$ 2.039,32</span> por</div>
@@ -789,7 +792,7 @@
             <small>R$ 535/mês (separado) menos R$ 72,27/mês (LeveMente). R$ 867,24 por ano.</small>
           </div>
 
-          <div class="appeal-box">Sua saúde vale menos que um café? 💚</div>
+          <div class="appeal-box">A gente não vai deixar sua saúde esperar mais um dia 💚</div>
 
           <div class="urgency-group">
             <div class="scarcity-box">
@@ -798,13 +801,13 @@
             </div>
           </div>
 
-          <!-- TODO: ainda não temos o link real de checkout (Hotmart, Kiwify, Eduzz, Stripe etc.); troque a URL abaixo antes de divulgar o site, senão este botão não vende nada. -->
-          <a href="#SEU-LINK-DE-CHECKOUT-AQUI" class="btn-primary">Quero meu plano agora →</a>
+          <a href="https://pay.hotmart.com/S107286733E" class="btn-primary">Quero meu plano agora →</a>
           <div style="margin-top:10px;font-size:12.5px;color:var(--texto-suave);">🔒 Pagamento processado por checkout seguro</div>
           <div class="trust-badges-row">
             <span>⭐ 4.9/5</span>
             <span>🥗 Nutricionista</span>
             <span>🏋️ Personal trainer</span>
+            <span>🛡️ 7 dias de garantia</span>
           </div>
         </div>
       </div>
@@ -819,6 +822,18 @@
       <div><strong>2</strong><span>especialistas por trás do plano</span></div>
     </div>
   </div>
+
+  <section>
+    <div class="container">
+      <div class="garantia">
+        <div class="badge">7 dias<br>garantia</div>
+        <div>
+          <h3>Risco zero: 7 dias de garantia incondicional</h3>
+          <p>Se por qualquer motivo o LeveMente não for pra você, é só pedir o reembolso em até 7 dias após a compra. Sem perguntas, sem burocracia: seu dinheiro de volta, garantido por lei (CDC, art. 49).</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="como-funciona">
     <div class="container">
@@ -913,23 +928,23 @@
       </div>
       <details class="faq-item" open>
         <summary>Os treinos são mesmo para fazer em casa?</summary>
-        <p>Sim. As sessões são pensadas para o tempo e o espaço que você indicou no quiz. (Ajuste conforme o produto real.)</p>
+        <p>Sim, e não só em casa: no quiz você conta quanto tempo tem e onde treina (casa sem equipamento, casa com equipamento, ao ar livre ou academia), e o plano já sai pronto pra essa realidade.</p>
       </details>
       <details class="faq-item">
         <summary>O plano é 100% gerado por IA?</summary>
-        <p>O plano é gerado por IA a partir das suas respostas e segue diretrizes definidas pela nutricionista e pelo personal trainer da equipe. Ajuste este texto para refletir com precisão o seu processo real.</p>
+        <p>O plano é gerado por IA a partir das suas respostas e segue as diretrizes definidas pela nossa nutricionista e pelo nosso personal trainer. Você tem a velocidade da IA com a segurança de profissionais de verdade por trás.</p>
       </details>
       <details class="faq-item">
         <summary>Como eu recebo meu plano?</summary>
-        <p>Tudo por e-mail: você recebe seu plano completo e, toda semana, um novo questionário. Reavaliamos suas respostas e, se necessário, ajustamos sua dieta e seu treino. Enquanto isso, nosso app está em desenvolvimento.</p>
+        <p>Tudo por e-mail: seu plano completo chega assim que a compra é aprovada e, toda semana, um check-in rapidinho pra gente saber como você está. Reavaliamos e ajustamos sua dieta e seu treino sempre que preciso, sem você ter que pedir.</p>
       </details>
       <details class="faq-item">
         <summary>Em quanto tempo vejo resultados?</summary>
-        <p>Resultados variam de pessoa para pessoa. Evite prometer prazos ou perdas de peso específicas. Use linguagem responsável.</p>
+        <p>Cada corpo responde num ritmo diferente, então não prometemos números ou prazos fechados. O que garantimos é acompanhamento toda semana, ajustando o plano com base no que está funcionando de verdade pra você.</p>
       </details>
       <details class="faq-item">
         <summary>Como funciona o pagamento?</summary>
-        <p>Processado por um checkout externo (ex: Hotmart, Kiwify, Eduzz ou Stripe). Descreva aqui as formas de pagamento aceitas.</p>
+        <p>Pagamento processado por um checkout externo seguro, parcelado em até 12x no cartão. Assim que a compra é aprovada, seu acesso é liberado automaticamente, sem espera. E se não for pra você, tem 7 dias de garantia.</p>
       </details>
     </div>
   </section>
@@ -939,7 +954,7 @@
       <div class="cta-final">
         <span class="eyebrow">Última chamada</span>
         <h2 class="section-title">Pronto(a) para começar?</h2>
-        <p>Seu plano já está pronto e esperando por você.</p>
+        <p>Seu plano já está pronto e esperando por você, com 57% off, 7 dias de garantia e nenhum risco pra tentar.</p>
         <a href="#oferta" class="btn-primary">Quero começar agora →</a>
       </div>
     </div>
@@ -961,13 +976,12 @@
 
   <div class="sticky-cta" id="stickyCta">
     <div class="sticky-price">R$ 72,27/mês<small>12x · plano anual R$ 867,24 · oferta expira em <span id="stickyTimer">15:00</span></small></div>
-    <!-- TODO: mesmo link de checkout do botão principal acima -->
-    <a href="#SEU-LINK-DE-CHECKOUT-AQUI" class="btn-primary">Quero meu plano →</a>
+    <a href="https://pay.hotmart.com/S107286733E" class="btn-primary">Quero meu plano →</a>
   </div>
 </div>
 
 <script>
-  var state = { gender:'', name:'', answers:{}, restrictions:[] };
+  var state = { gender:'', name:'', email:'', phone:'', answers:{}, restrictions:[] };
   var order = ['step-info','step-gender','step-name','step-goal','step-time','step-place','step-frequency','step-food','step-restrictions','step-obstacle','step-age','step-weight'];
   var currentIndex = 0;
   var progressFill = document.getElementById('progressFill');
@@ -1029,13 +1043,58 @@
     }
   }
 
-  function onNameInput(){
-    var val = document.getElementById('nameInput').value.trim();
-    state.name = val;
-    document.getElementById('nameContinueBtn').disabled = (val.length === 0);
+  function isValidEmail(val){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
   }
-  document.getElementById('nameInput').addEventListener('keydown', function(e){
-    if(e.key === 'Enter' && state.name.length > 0){ goNext(); }
+
+  function isContactValid(){
+    return state.name.length > 0 && isValidEmail(state.email) && state.phone.replace(/\D/g,'').length >= 10;
+  }
+
+  function updateContactContinueBtn(){
+    document.getElementById('nameContinueBtn').disabled = !isContactValid();
+  }
+
+  function onContactInput(){
+    state.name = document.getElementById('nameInput').value.trim();
+    state.email = document.getElementById('emailInput').value.trim();
+    updateContactContinueBtn();
+  }
+
+  function onPhoneInput(){
+    var el = document.getElementById('phoneInput');
+    var digits = el.value.replace(/\D/g,'').slice(0,11);
+    var formatted = digits;
+    if(digits.length > 10){
+      formatted = '(' + digits.slice(0,2) + ') ' + digits.slice(2,7) + '-' + digits.slice(7);
+    } else if(digits.length > 6){
+      formatted = '(' + digits.slice(0,2) + ') ' + digits.slice(2,6) + '-' + digits.slice(6);
+    } else if(digits.length > 2){
+      formatted = '(' + digits.slice(0,2) + ') ' + digits.slice(2);
+    } else if(digits.length > 0){
+      formatted = '(' + digits;
+    }
+    el.value = formatted;
+    state.phone = digits;
+    updateContactContinueBtn();
+  }
+
+  function submitContactAndContinue(){
+    if(!isContactValid()) return;
+    fetch('/api/subscribe-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome: state.name, email: state.email, telefone: state.phone })
+    }).catch(function(erro){
+      console.error('Falha ao registrar contato:', erro);
+    });
+    goNext();
+  }
+
+  ['nameInput','emailInput','phoneInput'].forEach(function(id){
+    document.getElementById(id).addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && isContactValid()){ submitContactAndContinue(); }
+    });
   });
 
   /* ---------- LOADING ---------- */
@@ -1137,7 +1196,7 @@
     window.scrollTo(0,0);
 
     var name = state.name || '';
-    document.getElementById('resHeadline').textContent = (name ? name + ', seu' : 'Seu') + ' plano personalizado está pronto!';
+    document.getElementById('resHeadline').textContent = (name ? name + ', a gente cuidou de cada detalhe: seu' : 'Seu') + ' plano personalizado está pronto!';
 
     var goal = goalLabels[state.answers.goal] || 'o seu objetivo';
     var time = timeLabels[state.answers.time] || 'o tempo que você tem disponível';
